@@ -1,0 +1,390 @@
+{
+  "common": {
+    "loading": "Loading...",
+    "wait": "Please wait...",
+    "saving": "Saving...",
+    "actions": "Actions",
+    "view": "View",
+    "edit": "Edit",
+    "delete": "Delete",
+    "close": "Close",
+    "user": "User",
+    "language": "Language",
+    "questionsCount_one": "{{count}} question",
+    "questionsCount_other": "{{count}} questions",
+    "pointsCount_one": "{{count}} point",
+    "pointsCount_other": "{{count}} points"
+  },
+  "units": {
+    "b": "B",
+    "kb": "KB",
+    "mb": "MB",
+    "min": "min"
+  },
+  "roles": {
+    "student": "Student",
+    "teacher": "Teacher",
+    "admin": "Administrator"
+  },
+  "langs": {
+    "kk": "Kazakh",
+    "ru": "Russian",
+    "en": "English",
+    "kkFull": "Kazakh (KZ)",
+    "ruFull": "Russian (RU)",
+    "enFull": "English (EN)"
+  },
+  "difficulty": {
+    "easy": "Easy",
+    "medium": "Medium",
+    "hard": "Hard"
+  },
+  "qtypes": {
+    "single": "Single choice",
+    "multiple": "Multiple choice",
+    "true_false": "True / False",
+    "open": "Open question"
+  },
+  "bloom": {
+    "remember": "Remember",
+    "understand": "Understand",
+    "apply": "Apply",
+    "analyze": "Analyze",
+    "evaluate": "Evaluate"
+  },
+  "tf": {
+    "true": "True",
+    "false": "False"
+  },
+  "nav": {
+    "dashboard": "Dashboard",
+    "materials": "Materials",
+    "generator": "AI Quiz Generator",
+    "myTests": "My tests",
+    "testing": "Testing",
+    "results": "Results",
+    "history": "History",
+    "settings": "Settings",
+    "logout": "Log out",
+    "openMenu": "Open menu"
+  },
+  "errors": {
+    "generic": "Something went wrong. Please try again.",
+    "network": "Could not reach the server. Check your internet connection.",
+    "validation": "The submitted data is invalid. Please check the form fields.",
+    "file_too_large": "The file is larger than {{mb}} MB. Please reduce its size and upload again.",
+    "avatar_type_not_allowed": "Only JPG, JPEG, PNG or WEBP images are allowed for the avatar.",
+    "avatar_too_large": "The avatar must not be larger than {{mb}} MB.",
+    "test_empty": "The test must contain at least one question.",
+    "question_text_empty": "Question {{n}} has no text.",
+    "question_need_correct": "Question {{n}} must have at least one correct answer marked.",
+    "question_single_one_correct": "Question {{n}} (single choice) must have exactly one correct answer.",
+    "question_need_options": "Question {{n}} must have at least 2 answer options."
+  },
+  "auth": {
+    "loginTitle": "Sign in",
+    "registerTitle": "Create account",
+    "subtitle": "A platform that automatically builds quizzes from your study materials",
+    "signIn": "Sign in",
+    "signUp": "Sign up",
+    "createAccount": "Create account",
+    "fullName": "Full name",
+    "fullNamePh": "e.g. Adilet Kairatuly",
+    "role": "Role",
+    "email": "Email",
+    "password": "Password",
+    "passwordPh": "At least 8 characters",
+    "fillDemo": "Fill with demo account",
+    "failed": "Something went wrong. Please check your details."
+  },
+  "dashboard": {
+    "greeting": "Hello, {{name}}!",
+    "subtitle": "What quiz shall we build today?",
+    "uploadMaterial": "Upload material",
+    "goGenerator": "Go to AI Quiz Generator",
+    "totalTests": "Total tests",
+    "createdTests": "Created tests",
+    "uploadedMaterials": "Uploaded materials",
+    "completedTests": "Completed tests",
+    "allSessions": "All sessions",
+    "averageResult": "Average result",
+    "highScore": "High score",
+    "steadyProgress": "Steady progress",
+    "recentTests": "Recently created tests",
+    "noTests": "No tests yet. Create your first test via “Go to AI Quiz Generator”.",
+    "recentHistory": "Recent activity",
+    "noHistory": "No activity yet."
+  },
+  "materials": {
+    "title": "Study materials",
+    "subtitle": "Upload and manage study documents for building quizzes",
+    "dropHere": "Drag and drop a file into this area",
+    "formats": "Supported formats: PDF, DOCX, PPTX, TXT (up to 25 MB)",
+    "chooseFile": "Choose file",
+    "uploading": "Uploading...",
+    "listTitle": "Uploaded files",
+    "empty": "No materials uploaded yet.",
+    "colName": "File name",
+    "colFormat": "Format",
+    "colSize": "Size",
+    "colDate": "Uploaded",
+    "aiGenerator": "AI generator",
+    "confirmDelete": "Delete this material?",
+    "extractedText": "Extracted text content ({{type}})",
+    "uploadFailed": "An error occurred while uploading the file."
+  },
+  "myTests": {
+    "title": "My tests",
+    "subtitle": "Tests you created: edit, share, export and import",
+    "newTest": "Create new test",
+    "searchPh": "Search by test title...",
+    "notFound": "No tests found.",
+    "createWithAi": "Create a test with AI",
+    "material": "Material",
+    "take": "Take test",
+    "reuse": "Reuse",
+    "confirmDelete": "Delete this test?",
+    "export": "Export",
+    "import": "Import (.json)",
+    "share": "Share",
+    "imported": "Test “{{title}}” was imported.",
+    "sharedWith_one": "Shared with {{count}} person",
+    "sharedWith_other": "Shared with {{count}} people"
+  },
+  "generator": {
+    "title": "AI Quiz Generator",
+    "subtitle": "Pick a study material and configure the quiz parameters",
+    "s1": "1. Choose study material",
+    "s2": "2. Number of questions",
+    "s3": "3. Difficulty",
+    "s4": "4. Test language",
+    "s5": "5. Question types",
+    "s6": "6. Material topic",
+    "existing": "Previously uploaded",
+    "newFile": "Upload new file",
+    "chooseMaterial": "Select a material...",
+    "preview": "Preview",
+    "previewTitle": "Material content preview",
+    "topicPh": "e.g. Relational model, SQL basics",
+    "topicHint": "Leave empty to use the whole material. If the topic is not found in the material, you will be notified.",
+    "langNote": "Material language: {{material}}, test language: {{test}}. Without an AI key, question content stays in the material language.",
+    "generateBtn": "Generate quiz with AI",
+    "selectMaterialFirst": "Please select or upload a study material first.",
+    "failed": "An error occurred while generating the test.",
+    "processTitle": "AI Quiz Generator — generation in progress",
+    "processSubtitle": "The system is analyzing your material and generating questions",
+    "building": "AI is building your quiz...",
+    "step1": "1. Analyzing the material (text segmented)",
+    "step2": "2. Identifying key topics and terms",
+    "step3": "3. Creating questions ({{count}})",
+    "step4": "4. Validating answers and distractors",
+    "step5": "5. Your quiz is ready!",
+    "stDone": "Done",
+    "stRunning": "In progress...",
+    "stWaiting": "Waiting",
+    "totalProgress": "Overall progress"
+  },
+  "editor": {
+    "title": "Quiz editor: “{{title}}”",
+    "subtitle": "Review and edit the questions and answer options",
+    "addQuestion": "Add question",
+    "takeTest": "Take test",
+    "saveTest": "Save test",
+    "testTitle": "Test title",
+    "timeLimit": "Time limit (minutes)",
+    "questionNo": "Question {{n}}",
+    "done": "Done",
+    "questionType": "Question type",
+    "points": "Points",
+    "questionText": "Question text",
+    "referenceAnswer": "Reference answer",
+    "optionsHint": "Answer options (mark the correct one)",
+    "explanation": "Explanation",
+    "correctAnswer": "Correct answer",
+    "source": "Source",
+    "saved": "Quiz saved successfully!",
+    "untitled": "Untitled quiz",
+    "newQuestionText": "Enter the new question text",
+    "optCorrect": "Correct option",
+    "optWrong": "Wrong option {{n}}",
+    "addOption": "Add option",
+    "removeOption": "Remove option",
+    "regenerate": "Regenerate",
+    "duplicate": "Duplicate question",
+    "dragHint": "Drag to reorder",
+    "loadFailed": "Could not load the quiz.",
+    "saveFailed": "An error occurred while saving."
+  },
+  "testing": {
+    "title": "Testing",
+    "pickTest": "Choose a test to take",
+    "noTests": "No tests are available yet.",
+    "start": "Start",
+    "loading": "Loading the test...",
+    "heading": "Testing: “{{title}}”",
+    "questionOf": "Question {{n}} / {{total}}",
+    "timeLeft": "Time left",
+    "progress": "Progress",
+    "percentDone": "{{pct}}% complete",
+    "openPh": "Type your answer here...",
+    "prev": "Previous",
+    "next": "Next",
+    "finish": "Finish test",
+    "checking": "Checking...",
+    "confirmFinish": "{{count}} question(s) are unanswered. Finish the test anyway?",
+    "autosaved": "Answers are saved automatically",
+    "letters": "A,B,C,D,E,F",
+    "sharedBadge": "Shared",
+    "by": "By {{name}}"
+  },
+  "results": {
+    "title": "Results",
+    "subtitle": "Statistics of completed tests and your progress",
+    "detailTitle": "Results: “{{title}}”",
+    "finishedAt": "Test completed on {{date}}",
+    "retake": "Retake",
+    "downloadPdf": "Download PDF",
+    "preparing": "Preparing...",
+    "totalScore": "Total score",
+    "good": "Good result",
+    "average": "Average result",
+    "correctAnswers": "Correct answers",
+    "wrongAnswers": "Wrong answers",
+    "needsReview": "Needs review",
+    "percentLabel": "Percentage",
+    "time": "Time",
+    "chartTitle": "Results chart",
+    "aiRecommendation": "AI recommendation",
+    "perQuestion": "Question-by-question analysis",
+    "questionN": "Question {{n}}",
+    "correctPts": "Correct (+{{pts}})",
+    "wrongDetail": "Wrong (Your answer: {{yours}} | Correct: {{correct}})",
+    "noAnswer": "no answer",
+    "byTopic": "Results by topic",
+    "similarity": "Semantic match with the reference: {{pct}}%",
+    "takenCount": "Tests taken",
+    "highest": "Best result",
+    "listTitle": "Completed tests",
+    "empty": "No completed tests yet.",
+    "colTest": "Test",
+    "colScore": "Score",
+    "colPercent": "Percent",
+    "colDate": "Date",
+    "analyze": "Review"
+  },
+  "history": {
+    "title": "History",
+    "subtitle": "Progress over time and your activity log",
+    "progress": "Progress over time",
+    "noProgress": "Take a test to see your progress.",
+    "actionsTitle": "Past activity",
+    "empty": "The activity log is empty.",
+    "registered": {
+      "title": "Registered",
+      "detail": "New account created: {{email}}"
+    },
+    "login": {
+      "title": "Signed in",
+      "detail": "Successful sign-in: {{email}}"
+    },
+    "file_uploaded": {
+      "title": "{{type}} uploaded",
+      "detail": "File: {{file}}"
+    },
+    "material_deleted": {
+      "title": "Material deleted",
+      "detail": "File: {{file}}"
+    },
+    "ai_generated": {
+      "title": "AI quiz generated ({{count}} questions)",
+      "detail": "Test: {{title}} | Mode: {{mode}}"
+    },
+    "test_edited": {
+      "title": "Quiz edited",
+      "detail": "Quiz: {{title}} ({{count}} questions)"
+    },
+    "test_duplicated": {
+      "title": "Quiz reused",
+      "detail": "Copy created: {{title}}"
+    },
+    "test_deleted": {
+      "title": "Quiz deleted",
+      "detail": "Quiz: {{title}}"
+    },
+    "test_finished": {
+      "title": "Test finished: result {{percent}}% ({{score}}/{{max}})",
+      "detail": "Quiz: {{title}}"
+    },
+    "pdf_saved": {
+      "title": "Report saved as PDF",
+      "detail": "Quiz: {{title}}"
+    },
+    "profile_updated": {
+      "title": "Profile updated",
+      "detail": "Personal details and settings saved"
+    },
+    "avatar_updated": {
+      "title": "Avatar updated"
+    },
+    "avatar_removed": {
+      "title": "Avatar removed"
+    },
+    "test_exported": {
+      "title": "Test exported",
+      "detail": "Test: {{title}}"
+    },
+    "test_imported": {
+      "title": "Test imported ({{count}} questions)",
+      "detail": "Test: {{title}}"
+    },
+    "test_shared": {
+      "title": "Test shared",
+      "detail": "Test: {{title}} → {{email}}"
+    },
+    "test_received": {
+      "title": "A test was shared with you",
+      "detail": "Test: {{title}} (from: {{email}})"
+    },
+    "test_unshared": {
+      "title": "Test access revoked",
+      "detail": "Test: {{title}} ({{email}})"
+    }
+  },
+  "settings": {
+    "title": "User profile",
+    "subtitle": "Account details and learning statistics",
+    "registeredOn": "Registered: {{date}}",
+    "activeAccount": "Active account",
+    "stats": "Personal statistics",
+    "testsCreated": "Quizzes created",
+    "materialsUploaded": "Materials uploaded",
+    "testsTaken": "Tests taken",
+    "avgProgress": "Average score",
+    "accountSettings": "Account settings",
+    "newPassword": "New password",
+    "newPasswordPh": "Enter at least 8 characters to change it",
+    "interfaceLang": "Interface language",
+    "saveChanges": "Save changes",
+    "saved": "Changes saved successfully!",
+    "saveFailed": "An error occurred while saving.",
+    "uploadAvatar": "Upload avatar",
+    "removeAvatar": "Remove avatar",
+    "avatarHint": "JPG, PNG or WEBP, up to 2 MB",
+    "avatarSaved": "Avatar updated successfully!",
+    "avatarRemoved": "Avatar removed."
+  },
+  "share": {
+    "title": "Share test",
+    "hint": "Enter the email of a registered EduTest user. They will see the test in Testing and can take it, but cannot see the correct answers or edit it.",
+    "emailPh": "student@example.com",
+    "add": "Give access",
+    "added": "{{email}} now has access.",
+    "access": "People with access",
+    "none": "Not shared with anyone yet.",
+    "revoke": "Revoke",
+    "confirmRevoke": "Revoke access for {{email}}?",
+    "results": "Participants’ results",
+    "noResults": "Nobody has taken it yet.",
+    "exportHint": "Or export the test to a .json file and send it any way you like: the recipient adds it with Import (the file includes the correct answers)."
+  }
+}

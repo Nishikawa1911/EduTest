@@ -2,7 +2,7 @@ from contextlib import asynccontextmanager
 import os
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
-from fastapi.responses import JSONResponse
+from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from app.core.i18n import get_lang, msg
 from fastapi.middleware.cors import CORSMiddleware
@@ -80,3 +80,27 @@ app.include_router(history_router, prefix="/api")
 @app.get("/api/health")
 def health_check():
     return {"status": "ok", "service": "AI Quiz Generator", "ai_provider": settings.AI_PROVIDER}
+
+
+def _mount_frontend(dist_dir: str) -> None:
+    """Production: құрастырылған React SPA-ны осы сервер береді (бір сервис, бір домен)."""
+    index_file = os.path.join(dist_dir, "index.html")
+    if not os.path.isfile(index_file):
+        return
+    assets_dir = os.path.join(dist_dir, "assets")
+    if os.path.isdir(assets_dir):
+        app.mount("/assets", StaticFiles(directory=assets_dir), name="frontend-assets")
+    dist_root = os.path.realpath(dist_dir)
+
+    @app.get("/{full_path:path}", include_in_schema=False)
+    def spa(full_path: str):
+        if full_path.startswith(("api/", "uploads/")) or full_path in ("api", "docs", "redoc", "openapi.json"):
+            return JSONResponse(status_code=404, content={"detail": "Not Found"})
+        candidate = os.path.realpath(os.path.join(dist_root, full_path))
+        if full_path and candidate.startswith(dist_root + os.sep) and os.path.isfile(candidate):
+            return FileResponse(candidate)
+        return FileResponse(index_file)
+
+
+if settings.FRONTEND_DIST_DIR:
+    _mount_frontend(settings.FRONTEND_DIST_DIR)

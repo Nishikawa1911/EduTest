@@ -1,5 +1,6 @@
 from decimal import Decimal
 from sqlalchemy.orm import Session
+from app.core.config import settings
 from app.core.security import hash_password
 from app.models.models import (
     User,
@@ -22,7 +23,7 @@ def seed_initial_data(db: Session) -> None:
     user = User(
         full_name="Әділет Қайратұлы",
         email="adilet.kairatuly@edu.kz",
-        password_hash=hash_password("password123"),
+        password_hash=hash_password(settings.SEED_DEMO_PASSWORD or "password123"),
         role="student",
         interface_lang="kk",
     )

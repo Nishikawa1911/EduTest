@@ -1,14 +1,15 @@
 import React, { useEffect, useState } from 'react';
-import { X, UserPlus, Trash2, Download } from 'lucide-react';
+import { X, UserPlus, Trash2 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { api, apiErrorMessage, formatDate } from '../api/client';
 import { ParticipantResult, TestShare, TestSummary } from '../types';
+import { ExportMenu, ExportKind } from './ExportMenu';
 
 interface Props {
   test: TestSummary;
   onClose: () => void;
   onChanged: () => void;
-  onExport: (test: TestSummary) => void;
+  onExport: (test: TestSummary, kind: ExportKind) => void;
 }
 
 /** Тестпен бөлісу: email арқылы қолжетімділік беру/жабу және тапсырғандардың нәтижелері. */
@@ -155,9 +156,7 @@ export const ShareTestModal: React.FC<Props> = ({ test, onClose, onChanged, onEx
 
         <div style={{ borderTop: '1px solid var(--border)', marginTop: 20, paddingTop: 14, display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap' }}>
           <p style={{ fontSize: 13, color: 'var(--text-muted)', flex: '1 1 260px', margin: 0 }}>{t('share.exportHint')}</p>
-          <button className="btn btn-soft btn-sm" onClick={() => onExport(test)}>
-            <Download size={14} /> {t('myTests.export')}
-          </button>
+          <ExportMenu className="btn btn-soft btn-sm" onSelect={(kind) => onExport(test, kind)} />
         </div>
       </div>
     </div>

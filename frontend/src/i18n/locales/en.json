@@ -385,6 +385,15 @@
     "confirmRevoke": "Revoke access for {{email}}?",
     "results": "Participants’ results",
     "noResults": "Nobody has taken it yet.",
-    "exportHint": "Or export the test to a .json file and send it any way you like: the recipient adds it with Import (the file includes the correct answers)."
+    "exportHint": "Or export the test: a Word document is handy for printing and sending, and the recipient can add a JSON file to their EduTest account with Import."
+  },
+  "export": {
+    "docx": "Word (.docx)",
+    "docxHint": "For printing or sending: questions only",
+    "docxKey": "Word + answer key",
+    "docxKeyHint": "For teachers: correct answers table at the end",
+    "json": "JSON (for import)",
+    "jsonHint": "Add to another EduTest account via Import",
+    "keySuffix": "with answers"
   }
 }

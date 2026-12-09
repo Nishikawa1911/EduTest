@@ -24,6 +24,7 @@ from app.schemas.schemas import (
     SharedResultOut,
 )
 from app.modules.history_settings.router import log_history
+from app.modules.test_editor.docx_export import build_test_docx
 
 router = APIRouter(prefix="/tests", tags=["Менің тесттерім және Тест редакторы"])
 
@@ -189,18 +190,31 @@ def _export_filename(title: str) -> str:
 def export_test(
     test_id: int,
     request: Request,
+    format: Literal["docx", "json"] = "docx",
+    answers: bool = False,
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
 ):
-    """Тестті (дұрыс жауаптарымен) JSON файлы ретінде жүктеу. Тек иесіне рұқсат."""
+    """Тестті жүктеу. Тек иесіне рұқсат.
+
+    format=docx — Word құжаты (answers=true болса, соңында жауап кілті); format=json — импортқа арналған файл."""
     test = _owned_test(db, test_id, current_user, request)
     from urllib.parse import quote
 
-    filename = _export_filename(test.title)
+    base = _export_filename(test.title).removesuffix(".edutest.json")
     log_history(db, current_user.user_id, "history.test_exported", {"title": test.title})
-    return JSONResponse(
-        content=_export_payload(test),
-        headers={"Content-Disposition": f"attachment; filename=\"test.edutest.json\"; filename*=UTF-8''{quote(filename)}"},
+    if format == "json":
+        filename = f"{base}.edutest.json"
+        return JSONResponse(
+            content=_export_payload(test),
+            headers={"Content-Disposition": f"attachment; filename=\"test.edutest.json\"; filename*=UTF-8''{quote(filename)}"},
+        )
+    content = build_test_docx(test, get_lang(request), with_answers=answers)
+    filename = f"{base}{'_kilt' if answers else ''}.docx"
+    return Response(
+        content=content,
+        media_type="application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+        headers={"Content-Disposition": f"attachment; filename=\"test.docx\"; filename*=UTF-8''{quote(filename)}"},
     )
 
 

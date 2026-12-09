@@ -48,11 +48,19 @@ r = c.post("/api/tests/import", files={"file": ("b.json", json.dumps(bad).encode
 assert r.status_code == 422 and r.json()["detail"]["code"] == "question_need_correct", r.text
 
 # 2. Экспорт → B импорттайды (файл арқылы жіберу)
-r = c.get(f"/api/tests/{tid}/export", headers=H(ta))
+r = c.get(f"/api/tests/{tid}/export", headers=H(ta))  # әдепкі: Word
+assert r.status_code == 200 and r.content[:2] == b"PK" and "wordprocessingml" in r.headers["content-type"], r.headers
+import io, docx
+text = "\n".join(p.text for p in docx.Document(io.BytesIO(r.content)).paragraphs)
+assert "1 байт неше бит?" in text and "А) 8" in text
+r = c.get(f"/api/tests/{tid}/export?answers=true", headers=H(ta, "ru"))
+d = docx.Document(io.BytesIO(r.content))
+assert d.tables and d.tables[0].rows[1].cells[1].text == "А) 8", [c.text for c in d.tables[0].rows[1].cells]
+r = c.get(f"/api/tests/{tid}/export?format=json", headers=H(ta))
 assert r.status_code == 200 and "attachment" in r.headers["content-disposition"], r.headers
 exported = r.content
 assert json.loads(exported)["test"]["questions"][0]["answers"][0]["is_correct"] is True
-assert c.get(f"/api/tests/{tid}/export", headers=H(tb)).status_code == 404  # бөтен адам экспорттай алмайды
+assert c.get(f"/api/tests/{tid}/export?format=json", headers=H(tb)).status_code == 404  # бөтен адам экспорттай алмайды
 r = c.post("/api/tests/import", files={"file": ("x.edutest.json", exported, "application/json")}, headers=H(tb))
 assert r.status_code == 201, r.text
 b_copy = r.json()["test_id"]

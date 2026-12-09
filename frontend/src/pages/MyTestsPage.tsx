@@ -1,10 +1,11 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Play, Edit3, Copy, Trash2, Sparkles, Share2, Download, Upload, Users } from 'lucide-react';
+import { Play, Edit3, Copy, Trash2, Sparkles, Share2, Upload, Users } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { api, apiErrorMessage } from '../api/client';
 import { TestSummary } from '../types';
 import { ShareTestModal } from '../components/ShareTestModal';
+import { ExportMenu, ExportKind } from '../components/ExportMenu';
 
 export const MyTestsPage: React.FC = () => {
   const [tests, setTests] = useState<TestSummary[]>([]);
@@ -29,15 +30,16 @@ export const MyTestsPage: React.FC = () => {
     }
   };
 
-  const handleExport = async (tst: TestSummary) => {
+  const handleExport = async (tst: TestSummary, kind: ExportKind = 'docx') => {
     setError('');
     try {
-      const res = await api.get(`/tests/${tst.test_id}/export`, { responseType: 'blob' });
+      const params = kind === 'json' ? { format: 'json' } : { format: 'docx', answers: kind === 'docx-key' };
+      const res = await api.get(`/tests/${tst.test_id}/export`, { params, responseType: 'blob' });
       const url = URL.createObjectURL(res.data);
       const a = document.createElement('a');
       a.href = url;
       const safe = tst.title.replace(/[\\/:*?"<>|]+/g, '_').trim() || 'test';
-      a.download = `${safe}.edutest.json`;
+      a.download = kind === 'json' ? `${safe}.edutest.json` : `${safe}${kind === 'docx-key' ? ` (${t('export.keySuffix')})` : ''}.docx`;
       document.body.appendChild(a);
       a.click();
       a.remove();
@@ -165,9 +167,7 @@ export const MyTestsPage: React.FC = () => {
                 <button className="btn btn-outline btn-sm" onClick={() => setShareTarget(tst)}>
                   <Share2 size={14} /> {t('myTests.share')}
                 </button>
-                <button className="btn btn-outline btn-sm" onClick={() => handleExport(tst)}>
-                  <Download size={14} /> {t('myTests.export')}
-                </button>
+                <ExportMenu onSelect={(kind) => handleExport(tst, kind)} />
                 <button className="btn btn-soft btn-sm" onClick={() => handleDuplicate(tst.test_id)}>
                   <Copy size={14} /> {t('myTests.reuse')}
                 </button>
